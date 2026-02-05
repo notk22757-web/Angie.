@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Case Study: 02-14</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #c9184a;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #2b2d42;
+            --clip-silver: #adb5bd;
+            --whatsapp: #25D366;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .clipboard {
+            width: 90%;
+            max-width: 500px;
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 20px;
+            position: relative;
+            margin-top: 40px;
+            border-top: 50px solid var(--primary);
+        }
+
+        .clipboard::before {
+            content: "PATIENT RECORD";
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: var(--clip-silver);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border: 2px solid #6c757d;
+        }
+
+        .heartbeat-line {
+            width: 100%;
+            height: 50px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Electrocardiogram_%28ECG%29.svg/1200px-Electrocardiogram_%28ECG%29.svg.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            margin-bottom: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ccc;
+            padding: 10px 0;
+            margin-bottom: 10px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Standard Button Style */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-align: center;
+            text-decoration: none; /* For the link button */
+            box-sizing: border-box; 
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: #e9ecef; color: var(--text); }
+        
+        /* Special Green Button for WhatsApp */
+        .btn-whatsapp { 
+            background: var(--whatsapp); 
+            color: white; 
+            margin-top: 15px;
+        }
+        
+        .btn:hover { transform: scale(1.02); }
+
+        .hidden { display: none; }
+        
+        .meme-img, video {
+            width: 100%;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 3px solid var(--text);
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: var(--primary);
+            animation: beat 1s infinite;
+            text-align: center;
+            display: block;
+            margin: 20px auto;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clipboard">
+        <div class="heartbeat-line"></div>
+
+        <div id="page-1">
+            <h2>Patient Admission</h2>
+            <div class="data-row">
+                <span class="label">Patient Name:</span>
+                <span class="value">Mr. Imna</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Attending Specialist:</span>
+                <span class="value">Mrs.Angela</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Chief Complaint:</span>
+                <span class="value">Butterflies in stomach</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Blood Type:</span>
+                <span class="value">O (O-nly you)</span>
+            </div>
+            
+            <p style="text-align: justify; margin-top: 20px;">
+                <strong>Observation:</strong> Patient presents with extreme tachycardia (rapid heart rate) and diaphoresis (sweaty palms) immediately upon sighting Specialist Angela.
+            </p>
+
+            <button class="btn btn-primary" onclick="nextPage(2)">View Diagnosis & Imaging</button>
+        </div>
+
+        <div id="page-2" class="hidden">
+            <h2>Diagnostic Imaging</h2>
+            <p><strong>Radiology Report:</strong> Scan reveals the following representation of the patient's internal state:</p>
+            
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWh0NnJ2MHJ3NHMxNnJ2MHJ3NHMxNnJ2MHJ3NHMxNmJ5ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Cat" class="meme-img">
+            
+            <p><strong>Diagnosis:</strong> Acute Valentine's Syndrome.</p>
+            <p><strong>Recommended Treatment:</strong> A date with Angela.</p>
+
+            <button class="btn btn-primary" onclick="nextPage(3)">Proceed to Consent Form</button>
+        </div>
+
+        <div id="page-3" class="hidden">
+            <h2>Consent Form</h2>
+            <div class="heart-icon">❤️</div>
+            <p>Patient requires urgent care on <strong>February 14th</strong>.</p>
+            <p>Do you, <strong>Angela</strong>, consent to be my Valentine?</p>
+
+            <button class="btn btn-primary" onclick="nextPage(5)">I accept (Administer CPR)</button>
+            <button class="btn btn-secondary" onclick="nextPage(4)">I decline (DNR - Do Not Resuscitate)</button>
+        </div>
+
+        <div id="page-4" class="hidden" style="border: 2px solid red; padding: 10px;">
+            <h2 style="color:red;">CRITICAL CONDITION</h2>
+            <p><strong>Status:</strong> Patient entering Takotsubo Cardiomyopathy.</p>
+            <p style="font-size: 14px;"><em>Medical Note:</em> Also known as "Broken Heart Syndrome," this condition weakens the left ventricle.</p>
+            
+            <div class="data-row">
+                <span class="label">Pain Level:</span>
+                <span class="value">11/10</span>
+            </div>
+            
+            <img src="https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif" alt="Sad Cat" class="meme-img">
+
+            <button class="btn btn-primary" onclick="nextPage(3)">Wait, reconsider treatment!</button>
+        </div>
+
+        <div id="page-5" class="hidden">
+            <h2>PATIENT CURED!</h2>
+            <img src="https://media.giphy.com/media/MeIucAjPKoA120R7sN/giphy.gif" alt="Happy Cat" class="meme-img">
+            <p>Vitals are stabilizing. Dopamine levels increasing.</p>
+            <p>See you soon, Angela! ❤️</p>
+            
+            <a id="waLink" class="btn btn-whatsapp" href="#" target="_blank">
+                Confirm Appointment 📱
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // YOUR PHONE NUMBER SETTINGS
+        // ==========================================
+        var phoneNumber = "919863778293"; 
+        
+        // This is the message she sends TO you. I updated it to "Mr Imna".
+        var message = "Mr Imna, I accept! See you on Feb 14th ❤️";
+        
+        // Generate the link immediately
+        var waUrl = "https://api.whatsapp.com/send?phone=" + phoneNumber + "&text=" + encodeURIComponent(message);
+        document.getElementById("waLink").href = waUrl;
+
+        function nextPage(pageNumber) {
+            // Hide all pages
+            document.getElementById('page-1').classList.add('hidden');
+            document.getElementById('page-2').classList.add('hidden');
+            document.getElementById('page-3').classList.add('hidden');
+            document.getElementById('page-4').classList.add('hidden');
+            document.getElementById('page-5').classList.add('hidden');
+
+            // Show selected page
+            document.getElementById('page-' + pageNumber).classList.remove('hidden');
+
+            // Optional: If reaching page 5, try to auto-open WhatsApp
+            if(pageNumber === 5) {
+                setTimeout(function() {
+                   window.open(waUrl, '_blank');
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
